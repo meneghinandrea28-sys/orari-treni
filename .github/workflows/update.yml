@@ -1,0 +1,39 @@
+name: Update the timetable
+
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: update
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      # The big files are kept from one day to the next, so they are downloaded only when they change.
+      - uses: actions/cache/restore@v6
+        with:
+          path: raw
+          key: raw-
+          restore-keys: raw-
+      - id: update
+        run: python3 -X utf8 update_timetable.py raw
+      - id: version
+        if: always()
+        run: echo "key=$(cat raw/version.txt)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/save@v6
+        if: always() && steps.version.outputs.key != ''
+        with:
+          path: raw
+          key: raw-${{ steps.version.outputs.key }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add timetable.tsv
+          git diff --cached --quiet || { git commit -m "Update the timetable" && git push; }
