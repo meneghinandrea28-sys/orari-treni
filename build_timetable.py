@@ -23,7 +23,7 @@ Lines of the output, separated by tabs:
   T operator, category|number, service, stops       the number is empty when the source does not give it (Trenitalia France);
                                                     a stop is "station,arrival,departure" in half minutes
 """
-import collections, csv, datetime as dt, gzip, html, io, itertools, json, math, pathlib, re, sys, unicodedata, zipfile, zoneinfo
+import collections, csv, datetime as dt, difflib, gzip, html, io, itertools, json, math, pathlib, re, sys, unicodedata, zipfile, zoneinfo
 
 RAW = pathlib.Path(sys.argv[1])
 HERE = pathlib.Path(__file__).resolve().parent
@@ -373,6 +373,36 @@ def match(place, known, reach=300):
     return best and best[1]
 
 
+def by_code(code, place, known, by_id):
+    """The station of ViaggiaTreno behind the code of a source.
+
+    Trenitalia and Trenord give some codes to another station: S09999 is Brescia for Trenord and Piedimonte Matese for ViaggiaTreno,
+    S08412 is Fiumicino Aeroporto for one file and Parco Leonardo for the other. So the name and the position come first.
+    """
+    joined = lambda n: plain(tidy(n)).replace(" ", "")
+    words = lambda n: {w for w in plain(tidy(n)).split() if len(w) > 2}
+    name, lat, lon = place
+    ours = by_id.get(code)
+    if ours is None or joined(ours[1]) == joined(name):
+        return ours
+    far = lambda s: metres((lat, lon), (s[2], s[3])) if lat and s[2] else None
+    away, common = far(ours) or 0, words(name) & words(ours[1])
+    if common and far(ours) is not None and away < 300:
+        return ours
+    named = [s for s in known if joined(s[1]) == joined(name) and (far(s) or 0) < 10_000]
+    if len(named) == 1:
+        return named[0]
+    if common and common == words(name) and away < 10_000:
+        return ours
+    near = match((tidy(name), lat, lon), known)
+    if near:
+        return near
+    # The same place written in another way, or with positions that are not exact.
+    alike = difflib.SequenceMatcher(None, joined(name), joined(ours[1])).ratio() > 0.75
+    here = far(ours) is not None and away < 100
+    return ours if here or (common or alike) and away < 10_000 else None
+
+
 def tidy(name):
     name = re.sub(r"\s+", " ", re.sub(r"<!\[CDATA\[(.*?)\]\]>", r"\1", name, flags=re.I).replace("\\", " ")).strip()
     return re.sub(r"[^\W\d_]+", lambda m: m[0].capitalize(), name) if name in (name.upper(), name.lower()) else name
@@ -426,7 +456,7 @@ def main():
             if not last or last < TODAY:
                 print(f"REFUSED {label}: {len(found)} trains, last day {last}")
                 continue
-            op, kept, fresh, joined, wrong = len(operators), 0, 0, 0, []
+            op, kept, fresh, joined, wrong, moved = len(operators), 0, 0, 0, [], []
             operators.append((key, label, min(last, LAST)))
             index = {}
             for number, days, stops in found:
@@ -443,7 +473,9 @@ def main():
                 calls = []
                 for place, a, d in stops:
                     if place not in index:
-                        old = by_id.get(place) or (None if key in abroad else match(places[place], known))
+                        old = by_code(place, places[place], known, by_id) or (None if key in abroad else match(places[place], known))
+                        if place in by_id and old != by_id[place]:
+                            moved.append(f"{place} {tidy(places[place][0])}: {old[0] + ' ' + old[1] if old else 'new'}, not {by_id[place][1]}")
                         if old:
                             sid, name, lat, lon, _ = old
                             joined += 1
@@ -470,6 +502,8 @@ def main():
                 kept += 1
             print(f"{label}: {kept} of {len(found)} trains, until {last}, stations: {joined} already known, {fresh} new"
                   + (f", refused because they go back in time: {wrong}" if wrong else ""))
+            if moved:
+                print("   codes that belong to another station:", *moved, sep="\n      ")
         if rest:
             # EAV shows live boards also for stations that its official timetable leaves out, such as Napoli Piazza Garibaldi.
             extra = [c for c in dict.fromkeys(eav.values()) if c not in used]

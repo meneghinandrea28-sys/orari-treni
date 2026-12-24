@@ -5,7 +5,7 @@ Made to run by itself every day: a source is downloaded again only when it chang
 If a source does not answer or sends a broken file, the copy of the last time is used. If the result looks wrong nothing is
 replaced and the exit code is 1.
 """
-import collections, concurrent.futures as cf, datetime as dt, gzip, hashlib, json, os, pathlib, re, shutil, subprocess, sys, time, urllib.parse, zipfile
+import collections, concurrent.futures as cf, datetime as dt, gzip, hashlib, json, math, os, pathlib, re, shutil, subprocess, sys, time, urllib.parse, zipfile
 
 RAW = pathlib.Path(sys.argv[1])
 HERE = pathlib.Path(__file__).resolve().parent
@@ -198,6 +198,26 @@ def news(old, new):
     return (TODAY - first).days >= 7 or content(old, TODAY, 300) != content(new, TODAY, 300)
 
 
+def jumps(path):
+    """Stations where trains would arrive faster than any train: the code of another station was taken for theirs. Station -> trains."""
+    found = collections.Counter()
+    for _, _, rows in sections(path):
+        for r in rows["T"]:
+            calls = [c.split(",") for c in r[4].split(";")]
+            calls = [(rows["S"][int(c[0])], int(c[1]), int(c[-1])) for c in calls]
+            calls = [(x[2], float(x[3]), float(x[4]), a, d) for x, a, d in calls if x[3]]
+
+            def impossible(a, b):
+                km = 111.32 * math.hypot(a[1] - b[1], (a[2] - b[2]) * math.cos(math.radians(a[1])))
+                return km > 12 and km > 330 * max(b[3] - a[4], 2) / 120
+
+            for i, here in enumerate(calls):
+                sides = [impossible(*pair) for pair in ([(calls[i - 1], here)] if i else []) + ([(here, calls[i + 1])] if i + 1 < len(calls) else [])]
+                if sides and all(sides):
+                    found[here[0]] += 1
+    return found
+
+
 def problems(old, new):
     """An operator must not vanish or lose more than half of its trains while its old timetable is still valid."""
     out = []
@@ -221,6 +241,11 @@ def main():
         asset = ASSETS / name
         old, new = summary(asset) if asset.exists() else {}, summary(fresh)
         wrong = problems(old, new)
+        strange = jumps(fresh)
+        if strange:
+            print("STATIONS IN THE WRONG PLACE, or trains that jump:", dict(strange.most_common(20)))
+        if sum(strange.values()) > 20:
+            wrong.append(f"{sum(strange.values())} trains jump to a station that is too far")
         for line in wrong:
             print("NOT REPLACED:", line)
         if wrong:
