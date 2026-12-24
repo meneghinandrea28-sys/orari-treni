@@ -32,6 +32,8 @@ ASSETS = HERE if (HERE / "stations.tsv").exists() else HERE.parent / "app/src/ma
 TODAY = dt.date.today()
 LAST = TODAY + dt.timedelta(372)
 OUT = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else ASSETS / "timetable.tsv"
+# The big railways: the boards get them from ViaggiaTreno, so they are in a file of their own, read only to search a journey.
+NETWORK = OUT.with_name(OUT.name.replace("timetable", "network"))
 DAYS = (LAST - TODAY).days + 1
 # file, operator name, transport modes kept, line name filter
 NETEX = [("ITALO", "Italo", ("rail",), None), ("EAV", "EAV", ("rail",), None), ("FNB", "Ferrotramviaria", ("rail",), None),
@@ -102,6 +104,7 @@ def read_netex(name, modes, wanted):
     """Yields (number, service days, [(stop id, arrival, departure)]) and returns the stops it saw."""
     data = gzip.open(RAW / "netex" / f"{name}.gz").read().decode("utf-8", "replace")
     lines = {ident(x): x for x in tag("Line").findall(data)}
+    category = {text(x, "PrivateCode"): text(x, "ShortName") for x in lines.values()}
     places = {}
     for x in tag("StopPlace").findall(data):
         label = text(x, "Name")
@@ -134,6 +137,9 @@ def read_netex(name, modes, wanted):
             a, b = day(text(valid[0], "FromDate")), text(valid[0], "ToDate")
             days = {d for d in days if a <= d and (not b or d <= day(b))}
         number = text(x, "Name")
+        if name == "TRENITALIA":
+            # "...:10083_0_1-10201-...": 10083 is the line, that is the category.
+            number = f'{category[re.search(r":(\d+)_", ident(x))[1]]}|{number}'
         if name == "ITALO":
             # The number is in the identifier: "9907--2-1-1-1" is a train, while "8986-9959--1-1-1-1" and "1012-9950--..."
             # are connections sold as one journey, made of trains (and buses) that are already listed on their own.
@@ -185,6 +191,22 @@ def gtfs_calls(z, trips):
     return {k: [(s, halves(a, 0), halves(d, 0)) for _, s, a, d in sorted(v)] for k, v in calls.items()}
 
 
+def read_trenitalia():
+    """The category is in the line, and the last digits of the stations are the code of ViaggiaTreno."""
+    places, trips = read_netex("TRENITALIA", ("rail",), None)
+    code = lambda p: "S" + p[-5:] if p.rsplit(":", 1)[-1].startswith("830") else p
+    return {code(p): x for p, x in places.items()}, [(number, days, [(code(p), a, d) for p, a, d in stops]) for number, days, stops in trips]
+
+
+def read_trenord():
+    z, rows = gtfs("TRENORD")
+    rail = {r["route_id"]: r["route_short_name"] for r in rows("routes.txt") if r["route_type"] == "2"}
+    trips = {t["trip_id"]: t for t in rows("trips.txt") if t["route_id"] in rail}
+    service, calls = gtfs_days(z, rows), gtfs_calls(z, trips)
+    places = {s["stop_id"]: (s["stop_name"], float(s["stop_lat"] or 0), float(s["stop_lon"] or 0)) for s in rows("stops.txt")}
+    return places, [(f'{rail[t["route_id"]]}|{t["trip_short_name"].split(" - ")[-1]}', service[t["service_id"]], calls[i]) for i, t in trips.items() if i in calls]
+
+
 def read_trentino():
     z, rows = gtfs("TRENTINO_X")
     rail = {r["route_id"] for r in rows("routes.txt") if r["route_type"] == "2"}
@@ -209,7 +231,8 @@ ABROAD = {
     # The Austrian trains of this file never reach Italy. The short hops to Villa Opicina and Gorizia are listed under both railways.
     "SI": {"1161": ("SZ", "Slovenske železnice"), "INTL-TRENITALIA": ("SZTI", "Trenitalia")},
 }
-NAP, TRENTINO = "Punto di accesso nazionale (CCISS)", "Trentino Trasporti"
+NAP, TRENITALIA, TRENORD = "Punto di accesso nazionale (CCISS)", "Trenitalia, punto di accesso nazionale (CCISS)", "Trenord, dati.lombardia.it"
+TRENTINO = "Trentino Trasporti"
 LICENCES = {
     "OBB": ("ÖBB-Personenverkehr AG, data.oebb.at", "CC BY 4.0"),
     "SBB": ("opentransportdata.swiss", "uso libero con citazione della fonte"),
@@ -351,7 +374,7 @@ def match(place, known, reach=300):
 
 
 def tidy(name):
-    name = re.sub(r"\s+", " ", name).strip()
+    name = re.sub(r"\s+", " ", re.sub(r"<!\[CDATA\[(.*?)\]\]>", r"\1", name, flags=re.I).replace("\\", " ")).strip()
     return re.sub(r"[^\W\d_]+", lambda m: m[0].capitalize(), name) if name in (name.upper(), name.lower()) else name
 
 
@@ -373,12 +396,13 @@ def main():
         eav[name] = next(c for c in eav.values() if c.startswith(board + ":"))
     used = set()
     abroad = {op[0] for agencies in ABROAD.values() for op in agencies.values()}
-    lines, count = [], 0
+    files, count = {OUT: [], NETWORK: []}, 0
 
-    def keep(title):
+    def keep(title, file=OUT):
         """The section of the timetable in use, moved to today: for a source that has never answered on this computer."""
         nonlocal count
-        old = [l.split("\n") for l in re.split(r"\n(?=D\t)", (ASSETS / "timetable.tsv").read_text(encoding="utf-8").rstrip("\n"))]
+        lines = files[file]
+        old = [l.split("\n") for l in re.split(r"\n(?=D\t)", (ASSETS / ("timetable.tsv" if file == OUT else "network.tsv")).read_text(encoding="utf-8").rstrip("\n"))]
         head, *rows = next(s for s in old if s[0].split("\t")[3] == title)
         _, first, days, *rest = head.split("\t")
         lines.append("\t".join(["D", str(TODAY), str(DAYS), *rest]))
@@ -392,9 +416,10 @@ def main():
             lines.append(row)
         print(f"KEPT AS IT WAS {title}: made on {first}")
 
-    def section(title, licence, sources, rest=False):
+    def section(title, licence, sources, rest=False, file=OUT):
         """One source with its own licence. The positions of operators, stations and services start again from zero in each section."""
         nonlocal count
+        lines = files[file]
         operators, stations, services, trips = [], {}, {}, {}
         for key, label, places, found in sources:
             last = max((max(d) for _, d, _ in found if d), default=None)
@@ -427,8 +452,8 @@ def main():
                             # Two platforms of the same station can be two places in the source.
                             code = eav.get(plain(name)) if key == "EAV" else None
                             name = board_names[code] if plain(name) in EAV_BOARDS and code else tidy(name)
-                            owner = "X" if key in abroad and not (key == "FART" and plain(name) in VIGEZZO) else key
-                            sid = f"{owner}-{plain(places[place][0]).replace(' ', '-')}"
+                            owner = "X" if key in abroad | {"TI", "TN"} and not (key == "FART" and plain(name) in VIGEZZO) else key
+                            sid = f"{owner}-{plain(tidy(places[place][0])).replace(' ', '-')}"
                             fresh += sid not in stations
                         code = eav.get(plain(places[place][0]), "") if key == "EAV" else ""
                         if code:
@@ -477,8 +502,18 @@ def main():
             section(*LICENCES[name], [(*op, places, found) for op, places, found in read_abroad(name, known)])
         else:
             keep(LICENCES[name][0])
-    OUT.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
-    print(f"{count} trains, {OUT.stat().st_size / 1e6:.2f} MB, {len(gzip.compress(OUT.read_bytes())) / 1e6:.2f} MB compressed")
+    if (RAW / "netex/TRENITALIA.gz").exists():
+        section(TRENITALIA, "nessuna licenza richiesta", [("TI", "Trenitalia") + read_trenitalia()], file=NETWORK)
+    else:
+        keep(TRENITALIA, NETWORK)
+    if (RAW / "gtfs/TRENORD.zip").exists():
+        section(TRENORD, "CC BY 4.0", [("TN", "Trenord") + read_trenord()], file=NETWORK)
+    else:
+        keep(TRENORD, NETWORK)
+    for file, lines in files.items():
+        file.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+        print(f"{file.name}: {file.stat().st_size / 1e6:.2f} MB, {len(gzip.compress(file.read_bytes())) / 1e6:.2f} MB compressed")
+    print(f"{count} trains")
 
 
 main()

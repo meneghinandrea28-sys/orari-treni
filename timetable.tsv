@@ -254,7 +254,7 @@ S	FAL-genzano	Genzano	40.80345	16.04955
 S	FAL-oppido-lucano	Oppido Lucano	40.78189	15.96130	
 S	FAL-acerenza	Acerenza	40.76795	15.92592	
 S	FAL-pietragalla	Pietragalla	40.73926	15.85423	
-S	ARST-cdata-senorbi	<![Cdata[Senorbi']]>	39.53041	9.13457	
+S	ARST-senorbi	Senorbi'	39.53041	9.13457	
 S	ARST-suelli	Suelli	39.55883	9.13214	
 S	ARST-gesico	Gesico	39.60095	9.13098	
 S	ARST-mandas	Mandas	39.66001	9.13235	
@@ -286,15 +286,15 @@ S	ARST-rodda-quadda	Rodda Quadda	40.75940	8.53916
 S	ARST-crabulazzi	Crabulazzi	40.77166	8.54481	
 S	ARST-funtana-niedda	Funtana Niedda	40.77711	8.54575	
 S	ARST-sorso	Sorso	40.79649	8.57379	
-S	AMT-casella-paese	Casella\Paese	44.53424	8.99551	
-S	AMT-casella-deposito	Casella\Deposito	44.52880	8.99445	
+S	AMT-casella-paese	Casella Paese	44.53424	8.99551	
+S	AMT-casella-deposito	Casella Deposito	44.52880	8.99445	
 S	AMT-canova	Canova	44.52065	8.98788	
-S	AMT-cdata-crocetta-d-orero	<![Cdata[Crocetta D'Orero]]>	44.51739	8.98880	
+S	AMT-crocetta-d-orero	Crocetta D'Orero	44.51739	8.98880	
 S	AMT-niusci	Niusci	44.50931	8.98980	
 S	AMT-molinetti	Molinetti	44.50417	8.99271	
 S	AMT-busalletta	Busalletta	44.49673	8.98879	
-S	AMT-cdata-s-olcese-tullo	<![Cdata[Sant'Olcese\Tullo]]>	44.49231	8.97465	
-S	AMT-cdata-s-olcese-chiesa	<![Cdata[Sant'Olcese\Chiesa]]>	44.49117	8.97248	
+S	AMT-s-olcese-tullo	Sant'Olcese Tullo	44.49231	8.97465	
+S	AMT-s-olcese-chiesa	Sant'Olcese Chiesa	44.49117	8.97248	
 S	AMT-vicomorasso	Vicomorasso	44.48586	8.97729	
 S	AMT-vallombrosa	Vallombrosa	44.48397	8.98056	
 S	AMT-sardorella	Sardorella	44.48027	8.97556	
@@ -303,9 +303,9 @@ S	AMT-pino	Pino	44.46861	8.95966
 S	AMT-campi	Campi	44.46391	8.95543	
 S	AMT-trensasco	Trensasco	44.46168	8.95157	
 S	AMT-cappuccio	Cappuccio	44.44286	8.94326	
-S	AMT-cdata-s-antonino	<![Cdata[Sant'Antonino]]>	44.43365	8.93962	
+S	AMT-s-antonino	Sant'Antonino	44.43365	8.93962	
 S	AMT-s-pantaleo	San Pantaleo	44.42419	8.94341	
-S	AMT-genova-piazza-manin	Genova\Piazza Manin	44.41473	8.94838	
+S	AMT-genova-piazza-manin	Genova Piazza Manin	44.41473	8.94838	
 S	EAV-via-dei-monaci	Via Dei Monaci			36:TPOINT00000000000074
 S	EAV-via-viuli	Via Viuli			39:TPOINT00000000000047
 S	EAV-moregine	Moregine			99:TPOINT00000000000029
@@ -2262,19 +2262,19 @@ T	0	|	0	37,1500;36,1502;35,1506;34,1510;33,1514;32,1518,1520;31,1524;30,1532;29,
 D	2026-12-24	373	ÖBB-Personenverkehr AG, data.oebb.at	CC BY 4.0
 V	OBB	ÖBB	2027-12-11	abroad
 S	S03015	Tarvisio Boscoverde	46.50596	13.60801	
-S	X-villach-hauptbahnhof	Villach Hauptbahnhof	46.61879	13.84885	
-S	X-klagenfurt-hauptbahnhof	Klagenfurt Hauptbahnhof	46.61549	14.31371	
-S	X-graz-hbf	Graz Hbf	47.07302	15.41636	
-S	X-wiener-neustadt-hauptbahnhof	Wiener Neustadt Hauptbahnhof	47.81062	16.23311	
+S	X-villach-hauptbahnhof	Villach Hauptbahnhof	46.61854	13.84890	
+S	X-klagenfurt-hauptbahnhof	Klagenfurt Hauptbahnhof	46.61574	14.31368	
+S	X-graz-hbf	Graz Hbf	47.07252	15.41605	
+S	X-wiener-neustadt-hauptbahnhof	Wiener Neustadt Hauptbahnhof	47.81053	16.23367	
 S	X-wien-meidling	Wien Meidling	48.17422	16.33392	
-S	X-wien-hauptbahnhof	Wien Hauptbahnhof	48.18496	16.37848	
+S	X-wien-hauptbahnhof	Wien Hauptbahnhof	48.18515	16.37856	
 S	S02593	Venezia S.Lucia	45.44157	12.32088	
 S	S02589	Venezia Mestre	45.48212	12.23207	
 S	S03026	Udine	46.05579	13.24200	
-S	X-kufstein-bahnhof	Kufstein Bahnhof	47.58153	12.16570	
+S	X-kufstein-bahnhof	Kufstein Bahnhof	47.58336	12.16562	
 S	X-worgl-hbf	Wörgl Hbf	47.49154	12.06119	
 S	X-jenbach-bahnhof	Jenbach Bahnhof	47.38861	11.77852	
-S	X-innsbruck-hauptbahnhof	Innsbruck Hauptbahnhof	47.26258	11.40055	
+S	X-innsbruck-hauptbahnhof	Innsbruck Hauptbahnhof	47.26258	11.40117	
 S	S02001	Brennero	47.00412	11.50571	
 S	S02011	Fortezza	46.78884	11.60992	
 S	S02014	Bressanone	46.71009	11.64968	
@@ -2284,27 +2284,27 @@ S	S02044	Rovereto	45.89099	11.03352
 S	S02430	Verona Porta Nuova	45.42860	10.98238	
 S	S02446	Vicenza	45.54110	11.54076	
 S	S02581	Padova	45.41785	11.88079	
-S	X-bruck-mur-bahnhof	Bruck/Mur Bahnhof	47.41363	15.27920	
+S	X-bruck-mur-bahnhof	Bruck/Mur Bahnhof	47.41263	15.28110	
 S	X-murzzuschlag-bahnhof	Mürzzuschlag Bahnhof	47.60768	15.67875	
-S	X-kapfenberg-bahnhof	Kapfenberg Bahnhof	47.44527	15.29232	
-S	X-weststeiermark-bahnhof	Weststeiermark Bahnhof	46.81390	15.29708	
-S	X-st-paul-im-lavanttal-bahnhof	St.Paul im Lavanttal Bahnhof	46.72139	14.85615	
-S	X-flughafen-wien-bahnhof	Flughafen Wien Bahnhof	48.12016	16.56431	
+S	X-kapfenberg-bahnhof	Kapfenberg Bahnhof	47.44532	15.29229	
+S	X-weststeiermark-bahnhof	Weststeiermark Bahnhof	46.81361	15.29709	
+S	X-st-paul-im-lavanttal-bahnhof	St.Paul im Lavanttal Bahnhof	46.72153	14.85558	
+S	X-flughafen-wien-bahnhof	Flughafen Wien Bahnhof	48.12022	16.56443	
 S	X-semmering-bahnhof	Semmering Bahnhof	47.64015	15.83112	
-S	X-velden-worthersee-bahnhof	Velden/Wörthersee Bahnhof	46.61988	14.04409	
+S	X-velden-worthersee-bahnhof	Velden/Wörthersee Bahnhof	46.61998	14.04483	
 S	S03317	Trieste Centrale	45.65746	13.77187	
 S	X-thorl-maglern-bahnhst	Thörl-Maglern Bahnhst	46.54041	13.64825	
 S	X-arnoldstein-bahnhof	Arnoldstein Bahnhof	46.55142	13.70795	
 S	X-furnitz-bahnhof	Fürnitz Bahnhof	46.56319	13.81312	
 S	X-villach-warmbad-bahnhof	Villach Warmbad Bahnhof	46.58906	13.82868	
-S	X-villach-westbahnhof	Villach Westbahnhof	46.60837	13.84024	
+S	X-villach-westbahnhof	Villach Westbahnhof	46.60835	13.84033	
 S	S02020	Ponte Gardena-Laion	46.60120	11.53251	
 S	S02017	Chiusa	46.64261	11.57268	
 S	S02007	Campo di Trens	46.86908	11.48823	
 S	S02005	Colle Isarco	46.93795	11.44134	
 S	X-gries-a-br-bahnhof	Gries a. Br. Bahnhof	47.04117	11.48518	
 S	X-st-jodok-a-br-bahnhof	St. Jodok a. Br. Bahnhof	47.06325	11.49927	
-S	X-steinach-a-br-bahnhof	Steinach a. Br. Bahnhof	47.08970	11.46965	
+S	X-steinach-a-br-bahnhof	Steinach a. Br. Bahnhof	47.08896	11.46997	
 S	X-matrei-a-br-bahnhof	Matrei a. Br. Bahnhof	47.12725	11.45296	
 S	S02114	S.Candido	46.73273	12.27192	
 S	S02115	Versciaco-Elmo	46.73090	12.32764	
@@ -2314,8 +2314,8 @@ S	X-heinfels-bahnhof	Heinfels Bahnhof	46.74583	12.44419
 S	X-tassenbach-bahnhof	Tassenbach Bahnhof	46.74681	12.46536	
 S	X-abfaltersbach-bahnhof	Abfaltersbach Bahnhof	46.75816	12.52955	
 S	X-mittewald-bahnhof	Mittewald Bahnhof	46.76965	12.59513	
-S	X-thal-bahnhof	Thal Bahnhof	46.78406	12.67076	
-S	X-lienz-bahnhof	Lienz Bahnhof	46.82839	12.77129	
+S	X-thal-bahnhof	Thal Bahnhof	46.78413	12.67073	
+S	X-lienz-bahnhof	Lienz Bahnhof	46.82835	12.77130	
 S	S02102	Rio di Pusteria	46.79712	11.67003	
 S	S02103	Vandoies	46.81482	11.72308	
 S	S02105	Casteldarne	46.79771	11.84422	
@@ -2329,22 +2329,22 @@ S	S02112	Villabassa-Braies-Val di Braies	46.73649	12.16704
 S	S02113	Dobbiaco	46.72505	12.22512	
 S	S05043	Bologna Centrale	44.50626	11.34227	
 S	S08217	Roma Tiburtina	41.91090	12.53075	
-S	X-salzburg-hauptbahnhof	Salzburg Hauptbahnhof	47.81315	13.04572	
-S	X-freilassing-bahnhof	Freilassing Bahnhof	47.83703	12.97659	
-S	X-rosenheim-bahnhof	Rosenheim Bahnhof	47.85009	12.11939	
-S	X-munchen-ostbahnhof	München Ostbahnhof	48.12743	11.60555	
+S	X-salzburg-hauptbahnhof	Salzburg Hauptbahnhof	47.81313	13.04579	
+S	X-freilassing-bahnhof	Freilassing Bahnhof	47.83599	12.97961	
+S	X-rosenheim-bahnhof	Rosenheim Bahnhof	47.84990	12.11918	
+S	X-munchen-ostbahnhof	München Ostbahnhof	48.12742	11.60535	
 S	X-augsburg-hauptbahnhof	Augsburg Hauptbahnhof	48.36567	10.88589	
-S	X-ulm-hauptbahnhof	Ulm Hauptbahnhof	48.39935	9.98293	
+S	X-ulm-hauptbahnhof	Ulm Hauptbahnhof	48.39935	9.98281	
 S	X-stuttgart-hauptbahnhof	Stuttgart Hauptbahnhof	48.78475	9.18322	
 S	X-goppingen-bahnhof	Göppingen Bahnhof	48.69981	9.65250	
 S	X-munchen-pasing	München Pasing	48.15010	11.46196	
-S	X-munchen-hauptbahnhof	München Hauptbahnhof	48.14008	11.55752	
-S	X-st-polten-hauptbahnhof	St. Pölten Hauptbahnhof	48.20813	15.62557	
-S	X-linz-donau-hauptbahnhof	Linz/Donau Hauptbahnhof	48.29020	14.29200	
+S	X-munchen-hauptbahnhof	München Hauptbahnhof	48.13983	11.55373	
+S	X-st-polten-hauptbahnhof	St. Pölten Hauptbahnhof	48.20813	15.62199	
+S	X-linz-donau-hauptbahnhof	Linz/Donau Hauptbahnhof	48.29202	14.29266	
 S	X-salzburg-sud-s-bahn	Salzburg-Süd S-Bahn	47.77006	13.07842	
-S	X-schwarzach-st-veit-bahnhof	Schwarzach-St.Veit Bahnhof	47.31847	13.15505	
-S	X-attnang-puchheim-bahnhof	Attnang-Puchheim Bahnhof	48.01237	13.72030	
-S	X-wels-hauptbahnhof	Wels Hauptbahnhof	48.16628	14.02697	
+S	X-schwarzach-st-veit-bahnhof	Schwarzach-St.Veit Bahnhof	47.31866	13.15440	
+S	X-attnang-puchheim-bahnhof	Attnang-Puchheim Bahnhof	48.01224	13.72060	
+S	X-wels-hauptbahnhof	Wels Hauptbahnhof	48.16624	14.02712	
 S	X-amstetten-bahnhof	Amstetten Bahnhof	48.12143	14.88040	
 S	S05071	Rimini	44.06418	12.57409	
 S	S01700	Milano Centrale	45.48635	9.20453	
@@ -2631,30 +2631,30 @@ V	RHB	Ferrovia Retica	2027-12-11
 S	S01307	Como S.Giovanni	45.80895	9.07233	
 S	S01301	Chiasso	45.83074	9.03421	
 S	X-lugano	Lugano	46.00474	8.94657	
-S	X-bellinzona	Bellinzona	46.19559	9.03023	
-S	X-arth-goldau	Arth-Goldau	47.04893	8.55030	
-S	X-zurich-hb	Zürich HB	47.37864	8.53682	
-S	X-zug	Zug	47.17486	8.51596	
-S	X-lenzburg	Lenzburg	47.39159	8.16950	
-S	X-thun	Thun	46.75590	7.62803	
-S	X-spiez	Spiez	46.68639	7.68010	
-S	X-frutigen	Frutigen	46.58858	7.65159	
-S	X-visp	Visp	46.29421	7.88230	
-S	X-brig	Brig	46.31948	7.98819	
+S	X-bellinzona	Bellinzona	46.19536	9.02956	
+S	X-arth-goldau	Arth-Goldau	47.04915	8.55031	
+S	X-zurich-hb	Zürich HB	47.37905	8.53890	
+S	X-zug	Zug	47.17446	8.51552	
+S	X-lenzburg	Lenzburg	47.39111	8.17075	
+S	X-thun	Thun	46.75485	7.62961	
+S	X-spiez	Spiez	46.68654	7.67968	
+S	X-frutigen	Frutigen	46.58858	7.65154	
+S	X-visp	Visp	46.29408	7.88229	
+S	X-brig	Brig	46.31958	7.98814	
 S	S01003	Domodossola	46.11543	8.29668	
-S	X-aarau	Aarau	47.39115	8.05225	
-S	X-olten	Olten	47.35216	7.90735	
-S	X-bern	Bern	46.94921	7.43778	
-S	X-basel-sbb	Basel SBB	47.54668	7.58749	
-S	X-liestal	Liestal	47.48551	7.72981	
-S	X-sissach	Sissach	47.46275	7.81181	
-S	X-gelterkinden	Gelterkinden	47.46592	7.84673	
+S	X-aarau	Aarau	47.39105	8.05160	
+S	X-olten	Olten	47.35204	7.90781	
+S	X-bern	Bern	46.94851	7.43721	
+S	X-basel-sbb	Basel SBB	47.54691	7.58774	
+S	X-liestal	Liestal	47.48442	7.73099	
+S	X-sissach	Sissach	47.46264	7.81176	
+S	X-gelterkinden	Gelterkinden	47.46595	7.84748	
 S	X-sion	Sion	46.22724	7.35888	
-S	X-montreux	Montreux	46.43588	6.91044	
-S	X-lausanne	Lausanne	46.51652	6.62902	
-S	X-geneve	Genève	46.21021	6.14246	
+S	X-montreux	Montreux	46.43542	6.91099	
+S	X-lausanne	Lausanne	46.51679	6.62909	
+S	X-geneve	Genève	46.21052	6.14242	
 S	X-basel-bad-bf	Basel Bad Bf	47.56731	7.60692	
-S	X-luzern	Luzern	47.04870	8.31084	
+S	X-luzern	Luzern	47.04851	8.31051	
 S	S01700	Milano Centrale	45.48635	9.20453	
 S	S01763	Como Camerlata (FNM)	45.78450	9.07950	
 S	S01312	Cucciago	45.74081	9.08221	
@@ -2667,23 +2667,23 @@ S	S01321	Lissone-Muggio'	45.60592	9.23537
 S	S01322	Monza	45.57779	9.27325	
 S	S01325	Sesto S.Giovanni	45.54109	9.23926	
 S	S01326	Milano Greco Pirelli	45.51272	9.21446	
-S	X-castione-arbedo	Castione-Arbedo	46.22292	9.04146	
-S	X-giubiasco	Giubiasco	46.17435	9.00405	
+S	X-castione-arbedo	Castione-Arbedo	46.22297	9.04140	
+S	X-giubiasco	Giubiasco	46.17381	9.00360	
 S	X-rivera-bironico	Rivera-Bironico	46.12367	8.92562	
-S	X-mezzovico	Mezzovico	46.09441	8.92891	
-S	X-taverne-torricella	Taverne-Torricella	46.05768	8.93053	
+S	X-mezzovico	Mezzovico	46.09445	8.92884	
+S	X-taverne-torricella	Taverne-Torricella	46.05659	8.93010	
 S	X-lamone-cadempino	Lamone-Cadempino	46.03968	8.93238	
 S	X-paradiso	Paradiso	45.98935	8.94691	
-S	X-melide	Melide	45.95571	8.94836	
-S	X-maroggia-melano	Maroggia-Melano	45.93236	8.97443	
+S	X-melide	Melide	45.95584	8.94861	
+S	X-maroggia-melano	Maroggia-Melano	45.93232	8.97438	
 S	X-capolago-riva-s-vitale	Capolago-Riva S. Vitale	45.90260	8.97886	
 S	X-mendrisio-s-martino	Mendrisio S. Martino	45.87722	8.98305	
-S	X-mendrisio	Mendrisio	45.86924	8.97845	
+S	X-mendrisio	Mendrisio	45.86904	8.97843	
 S	X-balerna	Balerna	45.84760	9.00360	
 S	X-biasca	Biasca	46.34957	8.97512	
-S	X-airolo	Airolo	46.52738	8.60944	
-S	X-ambri-piotta	Ambrì-Piotta	46.51069	8.69074	
-S	X-faido	Faido	46.48300	8.79055	
+S	X-airolo	Airolo	46.52732	8.60944	
+S	X-ambri-piotta	Ambrì-Piotta	46.51074	8.69076	
+S	X-faido	Faido	46.48294	8.79050	
 S	X-lavorgo	Lavorgo	46.44070	8.84002	
 S	X-bodio-ti	Bodio TI	46.38014	8.90656	
 S	S01645	Milano Porta Garibaldi	45.48492	9.18768	
@@ -2696,8 +2696,8 @@ S	X-gerra	Gerra (Gambarogno)	46.12220	8.78536
 S	X-s-nazzaro	S. Nazzaro	46.13502	8.80693	
 S	X-magadino-vira	Magadino-Vira	46.14520	8.85022	
 S	X-quartino	Quartino	46.15125	8.88734	
-S	X-cadenazzo	Cadenazzo	46.15269	8.94290	
-S	X-s-antonino	S. Antonino	46.15908	8.96951	
+S	X-cadenazzo	Cadenazzo	46.15267	8.94162	
+S	X-s-antonino	S. Antonino	46.15902	8.96955	
 S	S01116	Porto Valtravaglia	45.95822	8.67414	
 S	S01117	Calde'	45.94581	8.66316	
 S	S01118	Laveno Mombello	45.90327	8.62458	
@@ -2708,15 +2708,15 @@ S	S01143	Ternate Varano Borghi	45.78184	8.70037
 S	S01144	Mornago Cimbro	45.72974	8.73419	
 S	S01145	Besnate	45.69541	8.76107	
 S	S01030	Gallarate	45.65983	8.79824	
-S	X-stabio	Stabio	45.84968	8.94436	
+S	X-stabio	Stabio	45.84984	8.94460	
 S	S01206	Cantello Gaggiolo	45.84652	8.90341	
 S	S01203	Arcisate	45.85858	8.86241	
 S	S01204	Induno Olona	45.84643	8.83836	
 S	S01205	Varese	45.81620	8.83309	
 S	X-riazzino	Riazzino	46.17534	8.88640	
-S	X-gordola	Gordola	46.17904	8.86577	
-S	X-tenero	Tenero	46.17739	8.85156	
-S	X-minusio	Minusio	46.17401	8.81957	
+S	X-gordola	Gordola	46.17857	8.86811	
+S	X-tenero	Tenero	46.17737	8.85074	
+S	X-minusio	Minusio	46.17396	8.81927	
 S	X-locarno	Locarno	46.17242	8.80136	
 S	S00023	Novara Nord	45.45227	8.62756	
 S	S01748	Galliate	45.48117	8.69130	
@@ -2725,13 +2725,13 @@ S	S01146	Malpensa Aeroporto Terminal 2	45.62116	8.70497
 S	S01138	Ferno - Lonate Pozzolo	45.60862	8.75540	
 S	S01137	Busto Arsizio Nord	45.60605	8.85145	
 S	S01031	Busto Arsizio	45.61616	8.86503	
-S	X-sierre-siders	Sierre/Siders	46.29198	7.53295	
-S	X-martigny	Martigny	46.10603	7.08029	
-S	X-st-maurice	St-Maurice	46.21628	7.00195	
+S	X-sierre-siders	Sierre/Siders	46.29203	7.53289	
+S	X-martigny	Martigny	46.10596	7.07890	
+S	X-st-maurice	St-Maurice	46.21617	7.00160	
 S	X-aigle	Aigle	46.31686	6.96369	
 S	X-vevey	Vevey	46.46394	6.84231	
-S	X-renens-vd	Renens VD	46.53734	6.57875	
-S	X-morges	Morges	46.51133	6.49410	
+S	X-renens-vd	Renens VD	46.53702	6.57920	
+S	X-morges	Morges	46.51159	6.49421	
 S	X-nyon	Nyon	46.38429	6.23575	
 S	X-iselle-di-trasquera	Iselle di Trasquera	46.20701	8.20702	
 S	X-varzo	Varzo	46.20631	8.24514	
@@ -2740,7 +2740,7 @@ S	X-goppenstein	Goppenstein	46.36758	7.75513
 S	X-hohtenn	Hohtenn	46.32262	7.76452	
 S	X-ausserberg	Ausserberg	46.31204	7.84438	
 S	X-eggerberg	Eggerberg	46.30695	7.88077	
-S	X-lalden	Lalden	46.30125	7.90973	
+S	X-lalden	Lalden	46.30116	7.90969	
 S	X-kandersteg	Kandersteg	46.49540	7.67139	
 S	X-reichenbach-im-kandertal	Reichenbach im Kandertal	46.62519	7.68971	
 S	X-mulenen	Mülenen	46.63848	7.69090	
@@ -2762,9 +2762,9 @@ S	FART-creggio	Creggio	46.12466	8.32455
 S	FART-masera	Masera	46.13190	8.32380	
 S	X-palagnedra	Palagnedra	46.16114	8.63100	
 S	X-tegna	Tegna	46.18598	8.74284	
-S	X-verscio	Verscio	46.18459	8.72955	
+S	X-verscio	Verscio	46.18450	8.72971	
 S	X-cavigliano	Cavigliano	46.18377	8.72108	
-S	X-corcapolo	Corcapolo	46.16871	8.67581	
+S	X-corcapolo	Corcapolo	46.16877	8.67574	
 S	X-verdasio	Verdasio	46.16521	8.64919	
 S	FART-isella-olgia	Isella-Olgia	46.13912	8.57622	
 S	X-solduno-s-martino	Solduno S. Martino	46.17197	8.77036	
@@ -2782,10 +2782,10 @@ S	X-le-prese	Le Prese	46.29108	10.07819
 S	X-miralago	Miralago	46.27321	10.09968	
 S	X-brusio	Brusio	46.25916	10.12499	
 S	S01440	Tirano	46.21539	10.16696	
-S	X-st-moritz	St. Moritz	46.49791	9.84600	
+S	X-st-moritz	St. Moritz	46.49763	9.84632	
 S	X-celerina-staz	Celerina Staz	46.50975	9.86503	
 S	X-punt-muragl-staz	Punt Muragl Staz	46.50762	9.88004	
-S	X-campocologno	Campocologno	46.23344	10.14174	
+S	X-campocologno	Campocologno	46.23341	10.14186	
 S	X-li-curt	Li Curt	46.31120	10.06325	
 S	X-cadera	Cadera	46.34525	10.05142	
 S	X-campascio	Campascio	46.24460	10.13159	
@@ -2794,8 +2794,8 @@ S	X-filisur	Filisur	46.67525	9.68207
 S	X-thusis	Thusis	46.69826	9.44073	
 S	X-rhazuns	Rhäzüns	46.79955	9.39929	
 S	X-bonaduz	Bonaduz	46.81041	9.39738	
-S	X-domat-ems	Domat/Ems	46.83317	9.45324	
-S	X-chur	Chur	46.85394	9.52874	
+S	X-domat-ems	Domat/Ems	46.83310	9.45299	
+S	X-chur	Chur	46.85382	9.52883	
 S	X-tiefencastel	Tiefencastel	46.66400	9.57245	
 C	0000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000
 C	0000000000000300000000000000000000000000000000000000000000000000000000000000000000000000000000

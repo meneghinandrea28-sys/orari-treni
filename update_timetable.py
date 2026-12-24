@@ -10,7 +10,7 @@ import collections, concurrent.futures as cf, datetime as dt, gzip, hashlib, jso
 RAW = pathlib.Path(sys.argv[1])
 HERE = pathlib.Path(__file__).resolve().parent
 # In the public repository that updates the timetable all the files are in one folder.
-ASSET = (HERE if (HERE / "stations.tsv").exists() else HERE.parent / "app/src/main/assets") / "timetable.tsv"
+ASSETS = (HERE if (HERE / "stations.tsv").exists() else HERE.parent / "app/src/main/assets") 
 STATE = RAW / "sources.json"
 UA = "TreniApp/0.5"
 NAP = "https://www.cciss.it/nap/mmtis/public"
@@ -47,6 +47,12 @@ def austria():
     return re.search(rf"https://[^\"']*GTFS_Fahrplan_{timetable_year(TODAY)}\.zip", text)[0]
 
 
+def lombardy():
+    """Its address changes with the file."""
+    blob = json.loads(page("https://www.dati.lombardia.it/api/views/3z4k-mxz9.json"))["blobId"]
+    return f"https://www.dati.lombardia.it/api/views/3z4k-mxz9/files/{blob}"
+
+
 def switzerland():
     year = timetable_year(TODAY)
     found = json.loads(page(f"https://opendata.swiss/api/3/action/package_show?id=timetable-{year}-gtfs2020"))["result"]["resources"]
@@ -64,6 +70,8 @@ SOURCES = [
     ("netex/ARST.gz", nap(396554, "IT-ITG2-ARST"), 1),
     ("netex/TUA.gz", nap(1341, "IT-ITF1-TUA-MAAS"), 1),
     ("netex/AMT.gz", nap(1604, "IT-ITC3-AMT"), 1),
+    ("netex/TRENITALIA.gz", nap(1077621, "IT-IT-TRENITALIA"), 1),
+    ("gtfs/TRENORD.zip", lombardy, 1),
     ("gtfs/TRENTINO_X.zip", lambda: "https://www.trentinotrasporti.it/opendata/google_transit_extraurbano_tte.zip", 1),
     ("ops/eav_home.html", lambda: "https://orariotreni.eavsrl.it/", 7),
     ("gtfs/OBB.zip", austria, 6),
@@ -95,7 +103,7 @@ def refresh(name, where, every, known):
         return "checked recently", known
     url = where()
     # The national files have no date, but their address changes. Elsewhere the server says if the file changed.
-    fixed = "/Asset/" in url
+    fixed = "/Asset/" in url or "/files/" in url
     if path.exists() and fixed and known.get("url") == url:
         return "unchanged", {**known, "checked": str(TODAY)}
     # Asked before the download: the Austrian server sends its 170 MB even when told that we have them.
@@ -206,25 +214,31 @@ def problems(old, new):
 def main():
     if "--offline" not in sys.argv:
         download()
-    fresh = RAW / "timetable.new.tsv"
-    print(subprocess.run([sys.executable, "-X", "utf8", HERE / "build_timetable.py", RAW, fresh], capture_output=True, check=True, encoding="utf-8").stdout)
-    old, new = summary(ASSET), summary(fresh)
-    wrong = problems(old, new)
-    for line in wrong:
-        print("NOT REPLACED:", line)
-    if wrong:
-        sys.exit(1)
-    for key, (name, until, trains) in new.items():
-        before = old.get(key)
-        note = "  EXPIRES SOON, nothing newer is published" if until < str(TODAY + dt.timedelta(30)) else ""
-        print(f"{name:26} until {until}  {trains:6} trains in 7 days" + (f" (before {before[2]}, until {before[1]})" if before else "  (new)") + note)
-    if not news(ASSET, fresh):
-        print("Nothing new: the file stays as it is.")
-        return
-    # The two folders can be on different disks, and the app must never find half a file.
-    part = ASSET.with_name(ASSET.name + ".part")
-    shutil.copyfile(fresh, part)
-    os.replace(part, ASSET)
+    made = {name: RAW / name.replace(".tsv", ".new.tsv") for name in ("timetable.tsv", "network.tsv")}
+    print(subprocess.run([sys.executable, "-X", "utf8", HERE / "build_timetable.py", RAW, made["timetable.tsv"]], capture_output=True, check=True, encoding="utf-8").stdout)
+    ready = []
+    for name, fresh in made.items():
+        asset = ASSETS / name
+        old, new = summary(asset) if asset.exists() else {}, summary(fresh)
+        wrong = problems(old, new)
+        for line in wrong:
+            print("NOT REPLACED:", line)
+        if wrong:
+            sys.exit(1)
+        for key, (operator, until, trains) in new.items():
+            before = old.get(key)
+            note = "  EXPIRES SOON, nothing newer is published" if until < str(TODAY + dt.timedelta(30)) else ""
+            print(f"{operator:26} until {until}  {trains:6} trains in 7 days" + (f" (before {before[2]}, until {before[1]})" if before else "  (new)") + note)
+        if asset.exists() and not news(asset, fresh):
+            print(f"{name}: nothing new, it stays as it is.")
+        else:
+            ready.append((fresh, asset))
+    for fresh, asset in ready:
+        # The two folders can be on different disks, and the app must never find half a file.
+        part = asset.with_name(asset.name + ".part")
+        shutil.copyfile(fresh, part)
+        os.replace(part, asset)
+        print(f"{asset.name}: replaced.")
 
 
 if __name__ == "__main__":
