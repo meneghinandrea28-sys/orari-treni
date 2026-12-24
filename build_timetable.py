@@ -209,6 +209,7 @@ ABROAD = {
     # The Austrian trains of this file never reach Italy. The short hops to Villa Opicina and Gorizia are listed under both railways.
     "SI": {"1161": ("SZ", "Slovenske železnice"), "INTL-TRENITALIA": ("SZTI", "Trenitalia")},
 }
+NAP, TRENTINO = "Punto di accesso nazionale (CCISS)", "Trentino Trasporti"
 LICENCES = {
     "OBB": ("ÖBB-Personenverkehr AG, data.oebb.at", "CC BY 4.0"),
     "SBB": ("opentransportdata.swiss", "uso libero con citazione della fonte"),
@@ -359,7 +360,8 @@ def main():
     for row in csv.reader(open(ASSETS / "stations.tsv", encoding="utf-8"), delimiter="\t", quoting=csv.QUOTE_NONE):
         known.append((row[0], row[1], float(row[2] or 0), float(row[3] or 0), int(row[4])))
     by_id = {s[0]: s for s in known}
-    page = (RAW / "ops/eav_home.html").read_text(encoding="utf-8")
+    national = all((RAW / name).exists() for name in ("ops/eav_home.html", *(f"netex/{name}.gz" for name, *_ in NETEX)))
+    page = (RAW / "ops/eav_home.html").read_text(encoding="utf-8") if national else '[{"id":"1","visualizzato":"","descrizione":""}]'
     eav, board_names = {}, {}
     for x in json.loads(re.search(r'\[\{"id":"1".*?\}\]', page, re.S)[0]):
         # A "bivio" is a junction, not a place for passengers.
@@ -367,11 +369,28 @@ def main():
             continue
         eav.setdefault(plain(x["descrizione"]), f'{x["id"]}:{x.get("touchpoint", "")}')
         board_names[eav[plain(x["descrizione"])]] = tidy(x["descrizione"])
-    for name, board in EAV_BOARDS.items():
+    for name, board in EAV_BOARDS.items() if national else ():
         eav[name] = next(c for c in eav.values() if c.startswith(board + ":"))
     used = set()
     abroad = {op[0] for agencies in ABROAD.values() for op in agencies.values()}
     lines, count = [], 0
+
+    def keep(title):
+        """The section of the timetable in use, moved to today: for a source that has never answered on this computer."""
+        nonlocal count
+        old = [l.split("\n") for l in re.split(r"\n(?=D\t)", (ASSETS / "timetable.tsv").read_text(encoding="utf-8").rstrip("\n"))]
+        head, *rows = next(s for s in old if s[0].split("\t")[3] == title)
+        _, first, days, *rest = head.split("\t")
+        lines.append("\t".join(["D", str(TODAY), str(DAYS), *rest]))
+        shift = DAYS - int(days) + (TODAY - dt.date.fromisoformat(first)).days
+        for row in rows:
+            if row.startswith("C\t"):
+                bits = int(row[2:], 16)
+                bits = (bits << shift if shift >= 0 else bits >> -shift) & (1 << DAYS) - 1
+                row = f"C\t{bits:0{(DAYS + 3) // 4}x}"
+            count += row.startswith("T\t")
+            lines.append(row)
+        print(f"KEPT AS IT WAS {title}: made on {first}")
 
     def section(title, licence, sources, rest=False):
         """One source with its own licence. The positions of operators, stations and services start again from zero in each section."""
@@ -445,10 +464,19 @@ def main():
         lines.extend(f"T\t{op}\t{n}\t{services[b]}\t{calls}" for (op, n, calls), b in trips.items())
         count += len(trips)
 
-    section("Punto di accesso nazionale (CCISS)", "nessuna licenza richiesta", [(name, label) + read_netex(name, modes, wanted) for name, label, modes, wanted in NETEX], rest=True)
-    section("Trentino Trasporti", "non indicata", [("TT", "Trentino Trasporti") + read_trentino()])
+    if national:
+        section(NAP, "nessuna licenza richiesta", [(name, label) + read_netex(name, modes, wanted) for name, label, modes, wanted in NETEX], rest=True)
+    else:
+        keep(NAP)
+    if (RAW / "gtfs/TRENTINO_X.zip").exists():
+        section(TRENTINO, "non indicata", [("TT", "Trentino Trasporti") + read_trentino()])
+    else:
+        keep(TRENTINO)
     for name in ABROAD:
-        section(*LICENCES[name], [(*op, places, found) for op, places, found in read_abroad(name, known)])
+        if (RAW / "gtfs" / f"{name}.zip").exists():
+            section(*LICENCES[name], [(*op, places, found) for op, places, found in read_abroad(name, known)])
+        else:
+            keep(LICENCES[name][0])
     OUT.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     print(f"{count} trains, {OUT.stat().st_size / 1e6:.2f} MB, {len(gzip.compress(OUT.read_bytes())) / 1e6:.2f} MB compressed")
 

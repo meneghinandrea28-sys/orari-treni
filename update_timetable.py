@@ -26,7 +26,7 @@ def timetable_year(day):
 
 def curl(*args):
     """curl and not urllib: Python can trip over an old root in the Windows store. curl still verifies the certificate."""
-    return subprocess.run(["curl", "-fsSL", "--retry", "2", "-A", UA, *args], capture_output=True, check=True).stdout
+    return subprocess.run(["curl", "-fsSL", "--retry", "1", "--connect-timeout", "20", "-A", UA, *args], capture_output=True, check=True).stdout
 
 
 def page(url):
@@ -118,18 +118,23 @@ def download():
         groups["nap" if source[0].startswith("netex/") else source[0]].append(source)
 
     def run(group):
-        out = []
+        out, silent = [], False
         for name, where, every in group:
             started = time.time()
             try:
+                if silent:
+                    raise ConnectionError("the same site has just not answered")
                 result, state[name] = refresh(name, where, every, state.get(name, {}))
             except Exception as e:
+                # curl: 7 is no connection, 28 is too much time.
+                silent = silent or getattr(e, "returncode", 0) in (7, 28)
                 result = f"FAILED, the old copy stays: {type(e).__name__} {(getattr(e, 'stderr', b'') or b'').decode(errors='replace').strip() or e}"[:250]
             out.append(f"{name:22} {time.time() - started:5.0f}s  {result}")
         return out
 
     with cf.ThreadPoolExecutor(5) as pool:
-        for lines in pool.map(run, groups.values()):
+        for done in cf.as_completed([pool.submit(run, g) for g in groups.values()]):
+            lines = done.result()
             print("\n".join(lines), flush=True)
             if "GITHUB_ACTIONS" in os.environ:
                 print(*(f"::warning::{line}" for line in lines if "FAILED" in line), sep="\n", flush=True)
