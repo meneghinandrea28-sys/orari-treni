@@ -35,5 +35,5 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add timetable.tsv
+          git add timetable.tsv network.tsv
           git diff --cached --quiet || { git commit -m "Update the timetable" && git push; }
